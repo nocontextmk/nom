@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Der, Die, Das - Detektiv</title>
+    <title>Der, Die, Das - BRANKO</title>
     <style>
         * {
             margin: 0;
@@ -12,13 +12,16 @@
         }
 
         body {
-            font-family: 'Comic Sans MS', cursive, sans-serif;
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            font-family: 'Courier New', monospace;
+            background: #71a6d2 url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgwKSI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjNzFhNmQyIi8+PHBhdGggZD0iTTAgMEw2NCA2NFoiIHN0cm9rZT0iIzU4ODZjNCIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI3BhdHRlcm4pIi8+PC9zdmc+');
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
         }
 
         .screen {
@@ -32,55 +35,102 @@
         }
 
         .container {
-            background: white;
-            border-radius: 25px;
+            background: #8b8b8b;
+            border: 8px solid #5a5a5a;
+            border-top: 8px solid #a3a3a3;
+            border-left: 8px solid #a3a3a3;
             padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
             text-align: center;
-            border: 8px solid #ff6b6b;
+            position: relative;
+            image-rendering: pixelated;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjODhiOGJiIi8+PHBhdGggZD0iTTAgMEw0MCA0MFoiIHN0cm9rZT0iIzcyNzI3MiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PC9zdmc+');
+            opacity: 0.3;
+            pointer-events: none;
         }
 
         h1 {
-            color: #2d3436;
+            color: #fffc;
             font-size: 2.5em;
             margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            text-shadow: 3px 3px 0 #000;
+            letter-spacing: 1px;
         }
 
-        .detective-icon {
-            font-size: 4em;
-            margin: 20px 0;
+        p {
+            color: #fff;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 #000;
         }
 
-        /* Копчиња */
+        /* Копчиња во Minecraft стил */
         .btn-primary {
-            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            background: #727272;
             color: white;
-            border: none;
+            border: 4px solid;
+            border-color: #5a5a5a #a3a3a3 #a3a3a3 #5a5a5a;
             padding: 15px 30px;
             font-size: 1.5em;
-            border-radius: 50px;
+            font-family: 'Courier New', monospace;
             cursor: pointer;
             margin: 10px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            transition: all 0.1s ease;
+            text-shadow: 2px 2px 0 #000;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+            position: relative;
+            image-rendering: pixelated;
         }
 
         .btn-primary:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+            background: #8b8b8b;
+            transform: translateY(2px);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+        }
+
+        .btn-primary:active {
+            background: #5a5a5a;
+            transform: translateY(4px);
+            box-shadow: 0px 0px 0 rgba(0,0,0,0.3);
+            border-color: #3a3a3a #7b7b7b #7b7b7b #3a3a3a;
         }
 
         .btn-secondary {
-            background: linear-gradient(45deg, #a29bfe, #6c5ce7);
+            background: #4c7022;
             color: white;
-            border: none;
+            border: 4px solid;
+            border-color: #3a5519 #6b9730 #6b9730 #3a5519;
             padding: 12px 25px;
             font-size: 1.2em;
-            border-radius: 50px;
+            font-family: 'Courier New', monospace;
             cursor: pointer;
             margin: 10px;
-            transition: all 0.3s ease;
+            transition: all 0.1s ease;
+            text-shadow: 2px 2px 0 #000;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .btn-secondary:hover {
+            background: #5a8528;
+            transform: translateY(2px);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary:active {
+            background: #3a5519;
+            transform: translateY(4px);
+            box-shadow: 0px 0px 0 rgba(0,0,0,0.3);
+            border-color: #2a4012 #558020 #558020 #2a4012;
         }
 
         /* Игра */
@@ -89,37 +139,43 @@
             justify-content: space-between;
             margin-bottom: 20px;
             font-size: 1.1em;
-            color: #636e72;
+            color: #fff;
             flex-wrap: wrap;
             gap: 10px;
+            text-shadow: 2px 2px 0 #000;
+            background: #5a5a5a;
+            padding: 10px;
+            border: 4px solid;
+            border-color: #3a3a3a #7b7b7b #7b7b7b #3a3a3a;
         }
 
         #imageContainer {
             width: 220px;
             height: 220px;
             margin: 0 auto 20px;
-            border: 6px solid #fd79a8;
-            border-radius: 20px;
+            border: 8px solid;
+            border-color: #5a5a5a #a3a3a3 #a3a3a3 #5a5a5a;
             padding: 5px;
-            background: #fdcb6e;
+            background: #8b8b8b;
             overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
+            image-rendering: auto;
         }
 
         #wordImage {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 15px;
             transition: opacity 0.3s ease;
         }
 
         #question {
             font-size: 1.8em;
-            color: #2d3436;
+            color: #fff;
             margin-bottom: 30px;
+            text-shadow: 2px 2px 0 #000;
         }
 
         .buttons-container {
@@ -134,47 +190,98 @@
             padding: 20px 30px;
             font-size: 1.8em;
             font-weight: bold;
-            border: none;
-            border-radius: 20px;
+            border: 4px solid;
+            border-radius: 0;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.1s ease;
             min-width: 120px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-
-        .der-btn {
-            background: linear-gradient(45deg, #74b9ff, #0984e3);
-            color: white;
-        }
-
-        .die-btn {
-            background: linear-gradient(45deg, #fd79a8, #e84393);
-            color: white;
-        }
-
-        .das-btn {
-            background: linear-gradient(45deg, #55efc4, #00b894);
-            color: white;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+            font-family: 'Courier New', monospace;
+            text-shadow: 2px 2px 0 #000;
+            position: relative;
         }
 
         .article-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transform: translateY(2px);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
         }
 
         .article-btn:active {
-            transform: translateY(0);
+            transform: translateY(4px);
+            box-shadow: 0px 0px 0 rgba(0,0,0,0.3);
+        }
+
+        .der-btn {
+            background: #3d3dff;
+            color: white;
+            border-color: #2d2dcc #5d5dff #5d5dff #2d2dcc;
+        }
+
+        .der-btn:hover {
+            background: #4d4dff;
+        }
+
+        .der-btn:active {
+            background: #2d2dcc;
+            border-color: #1d1daa #4d4dff #4d4dff #1d1daa;
+        }
+
+        .die-btn {
+            background: #ff3d3d;
+            color: white;
+            border-color: #cc2d2d #ff5d5d #ff5d5d #cc2d2d;
+        }
+
+        .die-btn:hover {
+            background: #ff4d4d;
+        }
+
+        .die-btn:active {
+            background: #cc2d2d;
+            border-color: #aa1d1d #ff4d4d #ff4d4d #aa1d1d;
+        }
+
+        .das-btn {
+            background: #3dff3d;
+            color: white;
+            border-color: #2dcc2d #5dff5d #5dff5d #2dcc2d;
+        }
+
+        .das-btn:hover {
+            background: #4dff4d;
+        }
+
+        .das-btn:active {
+            background: #2dcc2d;
+            border-color: #1daa1d #4dff4d #4dff4d #1daa1d;
         }
 
         .btn-help {
-            background: #fdcb6e;
+            background: #d4af37;
             color: #2d3436;
-            border: none;
+            border: 4px solid;
+            border-color: #b8941f #f0c84d #f0c84d #b8941f;
             padding: 10px 20px;
             font-size: 1.2em;
-            border-radius: 50px;
+            font-family: 'Courier New', monospace;
             cursor: pointer;
             margin-top: 10px;
+            text-shadow: 1px 1px 0 #fff;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+            transition: all 0.1s ease;
+        }
+
+        .btn-help:hover {
+            background: #e0b73c;
+            transform: translateY(2px);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+        }
+
+        .btn-help:active {
+            background: #b8941f;
+            transform: translateY(4px);
+            box-shadow: 0px 0px 0 rgba(0,0,0,0.3);
+            border-color: #9a7c19 #d4af37 #d4af37 #9a7c19;
         }
 
         /* Трофеј */
@@ -182,6 +289,7 @@
             font-size: 5em;
             margin: 20px 0;
             animation: bounce 1s infinite;
+            filter: drop-shadow(3px 3px 0 #000);
         }
 
         @keyframes bounce {
@@ -196,21 +304,26 @@
             left: 50%;
             transform: translate(-50%, -50%);
             padding: 20px 40px;
-            border-radius: 20px;
+            border: 4px solid;
             font-size: 2em;
             font-weight: bold;
             z-index: 1000;
             animation: fadeInOut 2s ease-in-out;
+            font-family: 'Courier New', monospace;
+            text-shadow: 2px 2px 0 #000;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
         }
 
         .feedback.correct {
-            background: rgba(46, 204, 113, 0.9);
+            background: #3dff3d;
             color: white;
+            border-color: #2dcc2d #5dff5d #5dff5d #2dcc2d;
         }
 
         .feedback.incorrect {
-            background: rgba(231, 76, 60, 0.9);
+            background: #ff3d3d;
             color: white;
+            border-color: #cc2d2d #ff5d5d #ff5d5d #cc2d2d;
         }
 
         @keyframes fadeInOut {
@@ -222,32 +335,61 @@
             display: none;
         }
 
+        /* Minecraft ликови */
+        .minecraft-icon {
+            width: 100px;
+            height: 100px;
+            margin: 20px auto;
+            background: #8b5a2b;
+            border: 4px solid;
+            border-color: #5a3a1b #ad8a5f #ad8a5f #5a3a1b;
+            position: relative;
+            image-rendering: pixelated;
+        }
+
+        .minecraft-icon::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 80px;
+            height: 40px;
+            background: #3d3dff;
+            border: 2px solid #2d2dcc;
+        }
+
+        .minecraft-icon::after {
+            content: "";
+            position: absolute;
+            top: 50px;
+            left: 10px;
+            width: 80px;
+            height: 40px;
+            background: #8b5a2b;
+            border: 2px solid #5a3a1b;
+        }
+
         /* Респонзивност */
         @media (max-width: 768px) {
             .container {
                 padding: 20px;
                 margin: 10px;
             }
-            
             h1 {
                 font-size: 2em;
             }
-            
             .game-header {
                 flex-direction: column;
                 text-align: center;
             }
-            
             .buttons-container {
                 flex-direction: column;
                 align-items: center;
             }
-            
             .article-btn {
                 width: 100%;
                 max-width: 200px;
             }
-            
             #imageContainer {
                 width: 180px;
                 height: 180px;
@@ -258,21 +400,17 @@
             h1 {
                 font-size: 1.8em;
             }
-            
             #question {
                 font-size: 1.5em;
             }
-            
             .article-btn {
                 font-size: 1.5em;
                 padding: 15px 20px;
             }
-            
             .btn-primary {
                 font-size: 1.2em;
                 padding: 12px 25px;
             }
-            
             #imageContainer {
                 width: 150px;
                 height: 150px;
@@ -284,8 +422,8 @@
     <!-- Почетен екран -->
     <div id="startScreen" class="screen active">
         <div class="container">
-            <h1>Der, Die, Das - Detektiv</h1>
-            <div class="detective-icon">🕵️♂️</div>
+            <h1>Der, Die, Das - Branko</h1>
+            <div class="minecraft-icon"></div>
             <p>Finde den richtigen Artikel!</p>
             <button id="startButton" class="btn-primary">Spiel starten</button>
         </div>
@@ -299,19 +437,16 @@
                 <div class="score">Punkte: <span id="currentScore">0</span></div>
                 <div class="streak">Richtig in Folge: <span id="currentStreak">0</span>/5</div>
             </div>
-
             <div class="game-content">
                 <div id="imageContainer">
                     <img id="wordImage" src="" alt="">
                 </div>
                 <h2 id="question">Wer ist das? Was ist das?</h2>
-                
                 <div class="buttons-container">
                     <button class="article-btn der-btn" data-article="der">DER</button>
                     <button class="article-btn die-btn" data-article="die">DIE</button>
                     <button class="article-btn das-btn" data-article="das">DAS</button>
                 </div>
-
                 <button id="helpButton" class="btn-help">Hilfe 🎓</button>
             </div>
         </div>
@@ -363,7 +498,7 @@
                 { word: "Freundin", article: "die", image: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=400&h=400&fit=crop&crop=center", category: "Personen" },
                 { word: "Spiel", article: "das", image: "https://images.unsplash.com/photo-1514863775978-c611132e6691?q=80&w=1163&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", category: "Spiele" },
                 { word: "Geschenk", article: "das", image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", category: "Objekte" }
-            ] 
+            ]
         };
 
         // Играчки податоци
@@ -383,7 +518,6 @@
         const nextLevelButton = document.getElementById('nextLevelButton');
         const restartButton = document.getElementById('restartButton');
         const helpButton = document.getElementById('helpButton');
-
         const currentLevelElement = document.getElementById('currentLevel');
         const currentScoreElement = document.getElementById('currentScore');
         const currentStreakElement = document.getElementById('currentStreak');
@@ -393,7 +527,6 @@
         const resultTitleElement = document.getElementById('resultTitle');
         const resultMessageElement = document.getElementById('resultMessage');
         const trophyElement = document.getElementById('trophy');
-
         const articleButtons = document.querySelectorAll('.article-btn');
 
         // Иницијализација на играта
@@ -408,7 +541,7 @@
                     checkAnswer(e.target.dataset.article);
                 });
             });
-            
+
             // Preload слики
             preloadImages();
         }
@@ -466,7 +599,7 @@
         function displayCurrentWord() {
             wordImageElement.src = gameState.currentWord.image;
             wordImageElement.alt = gameState.currentWord.word;
-            questionElement.textContent = `Wer ist das? Was ist das?`;
+            questionElement.textContent = "Wer ist das? Was ist das?";
             
             // Додади loading state
             wordImageElement.onload = function() {
@@ -480,7 +613,6 @@
             if (selectedArticle === gameState.currentWord.article) {
                 gameState.score += 10;
                 gameState.currentStreak++;
-                
                 showFeedback('Richtig! Super! 🎉', 'correct');
                 
                 if (gameState.currentStreak >= 5) {
